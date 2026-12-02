@@ -85,6 +85,14 @@
     };
   };
 
+  # sdr
+  hardware.rtl-sdr.enable = true;
+
+  # sof firmware
+  hardware.firmware = with pkgs; [
+    sof-firmware
+  ];
+
 
   # Power key and lid
   services.logind.settings.Login = {

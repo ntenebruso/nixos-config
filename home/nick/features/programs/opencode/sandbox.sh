@@ -5,6 +5,7 @@ bwrap \
     --ro-bind /etc /etc \
     --ro-bind /run /run \
     --ro-bind "$HOME/.nix-profile" "$HOME/.nix-profile" \
+    --ro-bind /bin /bin \
     --proc /proc \
     --dev /dev \
     --tmpfs /tmp \
