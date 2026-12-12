@@ -56,7 +56,10 @@
       ./../common/optional/weylus.nix
 
       # Ollama
-      ./../common/optional/ollama.nix
+      # ./../common/optional/ollama.nix
+
+      # llama-cpp
+      ./../common/optional/llama-cpp.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
