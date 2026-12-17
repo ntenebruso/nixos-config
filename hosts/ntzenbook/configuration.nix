@@ -59,7 +59,7 @@
       # ./../common/optional/ollama.nix
 
       # llama-cpp
-      ./../common/optional/llama-cpp.nix
+      # ./../common/optional/llama-cpp.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -87,6 +87,22 @@
       dark_threshold = 80;
     };
   };
+
+  # AMD NPU
+  hardware.amd-npu = {
+      enable = true;
+      enableNPU = true;         # default; set false for GPU-only hosts (see "Other hardware")
+      enableFastFlowLM = true;  # LLM inference on NPU (requires enableNPU)
+# fastflowlm.package = pkgs.fastflowlm;  # swap in an flm-compatible runtime (see below)
+      enableLemonade = true;    # OpenAI-compatible API server
+
+      enableROCm = false;        # ROCm GPU backends (llamacpp + sd-cpp)
+      enableVulkan = false;      # Vulkan GPU backends (llamacpp + whispercpp)
+      enableImageGen = false;    # default true; set false to drop sd-cpp from closure
+# rocmGpuTargets = ["gfx1103"];  # only to reach a GPU the shipped
+#                                # gfx1150+gfx1151 build doesn't cover
+      lemonade.user = "nick";
+  }; 
 
   # sdr
   hardware.rtl-sdr.enable = true;

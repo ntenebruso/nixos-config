@@ -14,6 +14,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-amd-ai.url = "github:noamsto/nix-amd-ai";
+
 #    plasma-manager = {
 #      url = "github:nix-community/plasma-manager";
 #      inputs.nixpkgs.follows = "nixpkgs";
@@ -46,7 +48,10 @@
           modules = [ ./hosts/ntthinkpad/configuration.nix ];
         };
         ntzenbook = lib.nixosSystem {
-          modules = [ ./hosts/ntzenbook/configuration.nix ];
+          modules = [ 
+            inputs.nix-amd-ai.nixosModules.default
+            ./hosts/ntzenbook/configuration.nix
+          ];
         };
       };
       homeConfigurations = {
@@ -58,7 +63,7 @@
             inputs.stylix.homeModules.stylix
             inputs.neoshell.homeManagerModules.neoshell
             inputs.dms.homeModules.dank-material-shell
-	    inputs.noctalia.homeModules.default
+            inputs.noctalia.homeModules.default
             ./home/nick/ntthinkpad.nix
           ];
         };
@@ -71,10 +76,15 @@
             inputs.stylix.homeModules.stylix
 #            inputs.neoshell.homeManagerModules.neoshell
             inputs.dms.homeModules.dank-material-shell
-	    inputs.noctalia.homeModules.default
+            inputs.noctalia.homeModules.default
             ./home/nick/ntzenbook.nix
           ];
         };
       };
+    };
+
+    nixConfig = {
+        substituters = ["https://nix-amd-ai.cachix.org"];
+        trusted-public-keys = ["nix-amd-ai.cachix.org-1:F4OU4vw/lV2oiG6SBHZ+nqjl4EFJuqI4X9A7pvaBmhQ="];     
     };
 }

@@ -9,7 +9,7 @@
   users.users.nick = {
     isNormalUser = true;
     description = "Nick Tenebruso";
-    extraGroups = [ "networkmanager" "wheel" "libvirtd" "docker" "openrazer" ];
+    extraGroups = [ "networkmanager" "wheel" "libvirtd" "docker" "openrazer" "video" "render" ];
     packages = with pkgs; [
       # put packages here
     ];
